@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PanelProsesor</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:#000;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+.scanline{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+background:repeating-linear-gradient(
+transparent 0px,
+rgba(0,255,0,.03) 2px,
+transparent 4px
+);
+z-index:-1;
+}
+
+.login-box{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:400px;
+padding:35px;
+background:rgba(0,0,0,.65);
+border:1px solid rgba(0,255,0,.3);
+backdrop-filter:blur(8px);
+box-shadow:
+0 0 25px rgba(0,255,0,.2),
+inset 0 0 25px rgba(0,255,0,.08);
+}
+
+.glitch{
+text-align:center;
+font-size:42px;
+font-weight:900;
+color:#00ff66;
+letter-spacing:5px;
+text-shadow:
+0 0 10px #00ff66,
+0 0 25px #00ff66;
+animation:glitch .7s infinite;
+}
+
+@keyframes glitch{
+0%{transform:translate(0)}
+20%{transform:translate(-2px,2px)}
+40%{transform:translate(2px,-2px)}
+60%{transform:translate(-2px,0)}
+80%{transform:translate(2px,0)}
+100%{transform:translate(0)}
+}
+
+.sub{
+text-align:center;
+color:#00aa44;
+margin:10px 0 25px;
+font-size:12px;
+letter-spacing:3px;
+}
+
+.input-box{
+position:relative;
+margin:20px 0;
+}
+
+.input-box span{
+position:absolute;
+left:15px;
+top:-10px;
+background:black;
+padding:0 8px;
+font-size:11px;
+color:#00ff66;
+}
+
+.input-box input{
+width:100%;
+padding:16px;
+background:rgba(0,255,0,.05);
+border:none;
+border-left:4px solid #00ff66;
+color:#00ff66;
+outline:none;
+font-size:14px;
+}
+
+.input-box input:focus{
+box-shadow:0 0 15px rgba(0,255,0,.4);
+}
+
+button{
+width:100%;
+padding:15px;
+background:transparent;
+border:1px solid #00ff66;
+color:#00ff66;
+font-weight:bold;
+letter-spacing:4px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#00ff66;
+color:black;
+box-shadow:0 0 25px #00ff66;
+}
+
+#terminal{
+margin-top:15px;
+font-size:12px;
+color:#00ff66;
+height:20px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="scanline"></div>
+
+<div class="login-box">
+
+<div class="glitch">PANELPROSESOR</div>
+
+<div class="sub">
+ANONYMOUS ACCESS TERMINAL
+</div>
+
+<div class="input-box">
+<span>USERNAME</span>
+<input type="text">
+</div>
+
+<div class="input-box">
+<span>PASSWORD</span>
+<input type="password">
+</div>
+
+<button onclick="login()">LOGIN</button>
+
+<div id="terminal"></div>
+
+</div>
+
+<script>
+
+function login(){
+document.getElementById("terminal").innerHTML=
+"> ACCESS GRANTED";
+}
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&";
+const size=16;
+const columns=canvas.width/size;
+const drops=[];
+
+for(let i=0;i<columns;i++){
+drops[i]=1;
+}
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff66";
+ctx.font=size+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+let text=chars[Math.floor(Math.random()*chars.length)];
+ctx.fillText(text,i*size,drops[i]*size);
+
+if(drops[i]*size>canvas.height && Math.random()>0.975){
+drops[i]=0;
+}
+
+drops[i]++;
+}
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
